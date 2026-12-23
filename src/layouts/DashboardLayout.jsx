@@ -5,6 +5,7 @@ const navByRole = {
   student: [
     { to: '/ogrenci', label: 'Genel Bakış', end: true },
     { to: '/ogrenci/basvuru', label: 'Başvurum' },
+    { to: '/ogrenci/belgeler', label: 'Belgelerim' },
     { to: '/ogrenci/defter', label: 'Staj Defteri' },
     { to: '/ogrenci/talepler', label: 'Talepler' },
     { to: '/ogrenci/bildirimler', label: 'Bildirimler' },
@@ -12,6 +13,7 @@ const navByRole = {
   advisor: [
     { to: '/danisman', label: 'Genel Bakış', end: true },
     { to: '/danisman/basvurular', label: 'Başvurular' },
+    { to: '/danisman/belgeler', label: 'Belgeler' },
     { to: '/danisman/defterler', label: 'Defterler' },
     { to: '/danisman/talepler', label: 'Talepler' },
   ],
@@ -19,6 +21,7 @@ const navByRole = {
     { to: '/yonetim', label: 'Genel Bakış', end: true },
     { to: '/yonetim/kullanicilar', label: 'Kullanıcılar' },
     { to: '/yonetim/basvurular', label: 'Başvurular' },
+    { to: '/yonetim/sablonlar', label: 'Belge Şablonları' },
     { to: '/yonetim/sgk', label: 'SGK' },
     { to: '/yonetim/donemler', label: 'Dönemler' },
     { to: '/yonetim/duyurular', label: 'Duyurular' },

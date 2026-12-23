@@ -18,7 +18,10 @@ http.interceptors.request.use((config) => {
 });
 
 http.interceptors.response.use(
-  (response) => response.data?.data,
+  (response) => {
+    if (response.config?.responseType === 'blob') return response.data;
+    return response.data?.data;
+  },
   (error) => {
     const message =
       error.response?.data?.error?.message ||

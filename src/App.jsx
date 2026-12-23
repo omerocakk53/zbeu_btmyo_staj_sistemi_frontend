@@ -26,6 +26,10 @@ import AdminPeriods from './pages/admin/AdminPeriods.jsx';
 import AdminAnnouncements from './pages/admin/AdminAnnouncements.jsx';
 import AdminUsers from './pages/admin/AdminUsers.jsx';
 import SGKOverview from './pages/sgk/SGKOverview.jsx';
+import StudentDocuments from './pages/student/StudentDocuments.jsx';
+import AdvisorDocuments from './pages/advisor/AdvisorDocuments.jsx';
+import AdminTemplates from './pages/admin/AdminTemplates.jsx';
+import EmployerEvaluationPage from './pages/EmployerEvaluationPage.jsx';
 
 function RoleRedirect() {
   const { user } = useAuth();
@@ -46,11 +50,13 @@ export default function App() {
               <Route path="/duyurular/:id" element={<AnnouncementDetailPage />} />
               <Route path="/hakkinda" element={<AboutPage />} />
               <Route path="/giris" element={<LoginPage />} />
+              <Route path="/isyeri-degerlendirme/:token" element={<EmployerEvaluationPage />} />
               <Route path="/panel" element={<ProtectedRoute><RoleRedirect /></ProtectedRoute>} />
 
               <Route path="/ogrenci" element={<ProtectedRoute roles={['student']}><DashboardLayout /></ProtectedRoute>}>
                 <Route index element={<StudentOverview />} />
                 <Route path="basvuru" element={<StudentApplication />} />
+                <Route path="belgeler" element={<StudentDocuments />} />
                 <Route path="defter" element={<StudentDiary />} />
                 <Route path="talepler" element={<StudentRequests />} />
                 <Route path="bildirimler" element={<StudentNotifications />} />
@@ -59,6 +65,7 @@ export default function App() {
               <Route path="/danisman" element={<ProtectedRoute roles={['advisor']}><DashboardLayout /></ProtectedRoute>}>
                 <Route index element={<AdvisorOverview />} />
                 <Route path="basvurular" element={<AdvisorApplications />} />
+                <Route path="belgeler" element={<AdvisorDocuments />} />
                 <Route path="defterler" element={<AdvisorDiaries />} />
                 <Route path="talepler" element={<AdvisorRequests />} />
               </Route>
@@ -67,6 +74,7 @@ export default function App() {
                 <Route index element={<AdminOverview />} />
                 <Route path="kullanicilar" element={<AdminUsers />} />
                 <Route path="basvurular" element={<AdminApplications />} />
+                <Route path="sablonlar" element={<AdminTemplates />} />
                 <Route path="sgk" element={<AdminSgk />} />
                 <Route path="donemler" element={<AdminPeriods />} />
                 <Route path="duyurular" element={<AdminAnnouncements />} />
