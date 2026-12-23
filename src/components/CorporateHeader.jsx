@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const navItems = [
   { to: '/', label: 'Ana Sayfa', end: true },
@@ -10,6 +11,8 @@ const navItems = [
 
 export default function CorporateHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user } = useAuth();
+  const panelPath = user?.role === 'admin' ? '/yonetim' : user?.role === 'advisor' ? '/danisman' : user?.role === 'student' ? '/ogrenci' : null;
 
   return (
     <header className="bg-navy text-white border-b-2 border-turquoise">
@@ -61,8 +64,9 @@ export default function CorporateHeader() {
             ))}
           </ul>
 
-          <div className="hidden text-[0.8125rem] text-muted md:block">
-            BTMYO · Karadeniz Ereğli
+          <div className="hidden items-center gap-4 text-[0.8125rem] md:flex">
+            {panelPath && <Link to={panelPath} className="font-medium text-navy no-underline hover:text-blue">Panele git</Link>}
+            <span className="text-muted">BTMYO · Karadeniz Ereğli</span>
           </div>
 
           <button
