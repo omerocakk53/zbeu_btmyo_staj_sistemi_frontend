@@ -36,6 +36,7 @@ export default function AdminUsers() {
   const [importResult, setImportResult] = useState(null);
   const [selectedProgramCode, setSelectedProgramCode] = useState('');
   const [programName, setProgramName] = useState('');
+  const [selectedRole, setSelectedRole] = useState('student');
 
   function load(role = filter) {
     listUsers(role ? { role } : {})
@@ -61,6 +62,7 @@ export default function AdminUsers() {
       e.currentTarget.reset();
       setSelectedProgramCode('');
       setProgramName('');
+      setSelectedRole('student');
       setMsg({ error: '', ok: 'Kullanıcı oluşturuldu.' });
       load(filter);
     } catch (err) {
@@ -128,43 +130,37 @@ export default function AdminUsers() {
         <form className="grid gap-3 px-5 py-5 sm:grid-cols-2 lg:grid-cols-3" onSubmit={onCreate}>
           <label className="block text-[0.8125rem]">
             <span className="mb-1 block text-muted">Rol</span>
-            <select name="role" className="field-input" defaultValue="student">
+            <select name="role" className="field-input" value={selectedRole} onChange={(e) => { const r = e.target.value; setSelectedRole(r); if (r === 'universitesgksorumlusu') { setSelectedProgramCode(''); setProgramName(''); } }}>
               {creatableRoles.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
             </select>
           </label>
           <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">Ad soyad</span><input name="fullName" className="field-input" required /></label>
           <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">E-posta</span><input name="email" type="email" className="field-input" required /></label>
           <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">Şifre</span><input name="password" type="password" className="field-input" required minLength={6} /></label>
-          <label className="block text-[0.8125rem]">
-            <span className="mb-1 block text-muted">Bölüm kodu (öğrenci/danışman)</span>
-            <select
-              name="programCode"
-              className="field-input"
-              value={selectedProgramCode}
-              onChange={(e) => {
-                const code = e.target.value;
-                setSelectedProgramCode(code);
-                setProgramName(programNameByCode[code] || '');
-              }}
-            >
-              {programCodes.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
-            </select>
-          </label>
+          {(selectedRole === 'student' || selectedRole === 'advisor') && (
+            <label className="block text-[0.8125rem]">
+              <span className="mb-1 block text-muted">Program</span>
+              <select
+                name="programCode"
+                className="field-input"
+                value={selectedProgramCode}
+                onChange={(e) => {
+                  const code = e.target.value;
+                  setSelectedProgramCode(code);
+                  setProgramName(programNameByCode[code] || '');
+                }}
+                required
+              >
+                {programCodes.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
+              </select>
+              <span className="mt-1 block text-[0.75rem] text-muted">Kod ve program adı otomatik atanır.</span>
+            </label>
+          )}
           <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">Öğrenci no (öğrenci)</span><input name="studentNo" className="field-input" /></label>
           <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">TC no</span><input name="tcNo" className="field-input" /></label>
           <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">Telefon</span><input name="phone" className="field-input" /></label>
-          <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">Bölüm</span><input name="department" className="field-input" defaultValue="Bilişim Teknolojileri Meslek Yüksekokulu" /></label>
-          <label className="block text-[0.8125rem]">
-            <span className="mb-1 block text-muted">Program / görev</span>
-            <input
-              name="program"
-              className="field-input"
-              value={programName}
-              onChange={(e) => setProgramName(e.target.value)}
-              placeholder="Bölüm kodu seçilince otomatik dolar"
-              readOnly={Boolean(selectedProgramCode)}
-            />
-          </label>
+          <input type="hidden" name="department" value="Bilişim Teknolojileri Meslek Yüksekokulu" />
+          <input type="hidden" name="program" value={programName} />
           <div className="sm:col-span-2 lg:col-span-3 flex items-end gap-3">
             <button className="btn-primary" type="submit" disabled={loading}>{loading ? 'Kaydediliyor…' : 'Kullanıcı oluştur'}</button>
             {msg.error && <span className="text-[0.875rem] text-crimson">{msg.error}</span>}
