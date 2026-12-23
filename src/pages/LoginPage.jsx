@@ -7,10 +7,28 @@ const roleRoutes = {
   admin: '/yonetim',
 };
 
+const demoAccounts = [
+  { role: 'Öğrenci', identifier: 'ege.can@std.beun.edu.tr', password: '123456', note: 'Başvuru, defter ve talepler' },
+  { role: 'Danışman', identifier: 'ziya.dirlik@beun.edu.tr', password: '123456', note: 'Onay, değerlendirme ve takip' },
+  { role: 'Yönetici', identifier: 'admin@beun.edu.tr', password: 'admin123', note: 'Dönem, SGK ve genel yönetim' },
+];
+
 export default function LoginPage() {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState({ loading: false, error: '', user: null });
+
+  async function quickLogin(account) {
+    setIdentifier(account.identifier);
+    setPassword(account.password);
+    setStatus({ loading: true, error: '', user: null });
+    try {
+      const result = await login(account.identifier, account.password);
+      setStatus({ loading: false, error: '', user: result.user });
+    } catch (err) {
+      setStatus({ loading: false, error: err.message, user: null });
+    }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -107,8 +125,25 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="border-t border-line px-6 py-4 text-[0.8125rem] text-muted">
-            Giriş işlemi backend API üzerinden doğrulanır.
+          <div className="border-t border-line px-6 py-4">
+            <p className="m-0 mb-3 text-[0.8125rem] font-medium text-ink">Hızlı giriş (demo)</p>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {demoAccounts.map((account) => (
+                <button
+                  key={account.role}
+                  type="button"
+                  disabled={status.loading}
+                  onClick={() => quickLogin(account)}
+                  className="border border-line bg-ground px-3 py-3 text-left transition-colors hover:border-navy hover:bg-surface disabled:cursor-not-allowed disabled:opacity-55"
+                >
+                  <span className="block text-[0.875rem] font-semibold text-navy">{account.role}</span>
+                  <span className="mt-1 block text-[0.75rem] leading-snug text-muted">{account.note}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 mb-0 text-[0.75rem] text-muted">
+              Demo hesapla tek tıkla giriş yapar (API üzerinden).
+            </p>
           </div>
         </section>
       </div>
