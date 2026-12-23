@@ -17,14 +17,18 @@ const navByRole = {
   ],
   admin: [
     { to: '/yonetim', label: 'Genel Bakış', end: true },
+    { to: '/yonetim/kullanicilar', label: 'Kullanıcılar' },
     { to: '/yonetim/basvurular', label: 'Başvurular' },
     { to: '/yonetim/sgk', label: 'SGK' },
     { to: '/yonetim/donemler', label: 'Dönemler' },
     { to: '/yonetim/duyurular', label: 'Duyurular' },
   ],
+  universitesgksorumlusu: [
+    { to: '/sgk-sorumlu', label: 'Genel Bakış', end: true },
+  ],
 };
 
-const roleLabel = { student: 'Öğrenci', advisor: 'Danışman', admin: 'Yönetici' };
+const roleLabel = { student: 'Öğrenci', advisor: 'Danışman', admin: 'Yönetici', universitesgksorumlusu: 'Üniversite SGK Sorumlusu' };
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth();

@@ -12,7 +12,7 @@ const navItems = [
 export default function CorporateHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { user } = useAuth();
-  const panelPath = user?.role === 'admin' ? '/yonetim' : user?.role === 'advisor' ? '/danisman' : user?.role === 'student' ? '/ogrenci' : null;
+  const panelPath = user?.role === 'admin' ? '/yonetim' : user?.role === 'advisor' ? '/danisman' : user?.role === 'student' ? '/ogrenci' : user?.role === 'universitesgksorumlusu' ? '/sgk-sorumlu' : null;
 
   return (
     <header className="bg-navy text-white border-b-2 border-turquoise">

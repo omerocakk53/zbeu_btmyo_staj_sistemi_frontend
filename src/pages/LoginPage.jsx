@@ -7,6 +7,7 @@ const roleRoutes = {
   student: '/ogrenci',
   advisor: '/danisman',
   admin: '/yonetim',
+  universitesgksorumlusu: '/sgk-sorumlu',
 };
 
 const demoAccounts = [
@@ -105,7 +106,7 @@ export default function LoginPage() {
             </div>
             <div>
               <label htmlFor="identifier" className="mb-1.5 block text-[0.875rem] font-medium text-ink">
-                E-posta veya öğrenci no
+                E-posta / Öğrenci No veya öğrenci no
               </label>
               <input id="identifier" name="identifier" type="text" autoComplete="username" required value={identifier} onChange={(e) => setIdentifier(e.target.value)} className="field-input" placeholder="ornek@std.beun.edu.tr" aria-invalid={Boolean(status.error)} />
             </div>

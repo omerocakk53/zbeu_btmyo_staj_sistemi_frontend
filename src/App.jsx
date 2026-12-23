@@ -24,10 +24,12 @@ import AdminApplications from './pages/admin/AdminApplications.jsx';
 import AdminSgk from './pages/admin/AdminSgk.jsx';
 import AdminPeriods from './pages/admin/AdminPeriods.jsx';
 import AdminAnnouncements from './pages/admin/AdminAnnouncements.jsx';
+import AdminUsers from './pages/admin/AdminUsers.jsx';
+import SGKOverview from './pages/sgk/SGKOverview.jsx';
 
 function RoleRedirect() {
   const { user } = useAuth();
-  const map = { student: '/ogrenci', advisor: '/danisman', admin: '/yonetim' };
+  const map = { student: '/ogrenci', advisor: '/danisman', admin: '/yonetim', universitesgksorumlusu: '/sgk-sorumlu' };
   return <Navigate to={map[user?.role] || '/giris'} replace />;
 }
 
@@ -63,10 +65,15 @@ export default function App() {
 
               <Route path="/yonetim" element={<ProtectedRoute roles={['admin']}><DashboardLayout /></ProtectedRoute>}>
                 <Route index element={<AdminOverview />} />
+                <Route path="kullanicilar" element={<AdminUsers />} />
                 <Route path="basvurular" element={<AdminApplications />} />
                 <Route path="sgk" element={<AdminSgk />} />
                 <Route path="donemler" element={<AdminPeriods />} />
                 <Route path="duyurular" element={<AdminAnnouncements />} />
+              </Route>
+
+              <Route path="/sgk-sorumlu" element={<ProtectedRoute roles={['universitesgksorumlusu']}><DashboardLayout /></ProtectedRoute>}>
+                <Route index element={<SGKOverview />} />
               </Route>
 
               <Route path="*" element={<NotFoundPage />} />
