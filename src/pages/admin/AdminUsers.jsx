@@ -21,6 +21,12 @@ const programCodes = [
   { value: 'OGP', label: 'OGP — Oyun Geliştirme ve Programlama' },
 ];
 
+const programNameByCode = {
+  BVA: 'Büyük Veri Analistliği',
+  AYG: 'Arka Yüz Yazılım Geliştirme',
+  OGP: 'Oyun Geliştirme ve Programlama',
+};
+
 export default function AdminUsers() {
   const [items, setItems] = useState([]);
   const [filter, setFilter] = useState('');
@@ -28,6 +34,8 @@ export default function AdminUsers() {
   const [loading, setLoading] = useState(false);
   const [importing, setImporting] = useState(false);
   const [importResult, setImportResult] = useState(null);
+  const [selectedProgramCode, setSelectedProgramCode] = useState('');
+  const [programName, setProgramName] = useState('');
 
   function load(role = filter) {
     listUsers(role ? { role } : {})
@@ -51,6 +59,8 @@ export default function AdminUsers() {
     try {
       await createUser(payload);
       e.currentTarget.reset();
+      setSelectedProgramCode('');
+      setProgramName('');
       setMsg({ error: '', ok: 'Kullanıcı oluşturuldu.' });
       load(filter);
     } catch (err) {
@@ -127,7 +137,16 @@ export default function AdminUsers() {
           <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">Şifre</span><input name="password" type="password" className="field-input" required minLength={6} /></label>
           <label className="block text-[0.8125rem]">
             <span className="mb-1 block text-muted">Bölüm kodu (öğrenci/danışman)</span>
-            <select name="programCode" className="field-input" defaultValue="">
+            <select
+              name="programCode"
+              className="field-input"
+              value={selectedProgramCode}
+              onChange={(e) => {
+                const code = e.target.value;
+                setSelectedProgramCode(code);
+                setProgramName(programNameByCode[code] || '');
+              }}
+            >
               {programCodes.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
             </select>
           </label>
@@ -135,7 +154,17 @@ export default function AdminUsers() {
           <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">TC no</span><input name="tcNo" className="field-input" /></label>
           <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">Telefon</span><input name="phone" className="field-input" /></label>
           <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">Bölüm</span><input name="department" className="field-input" defaultValue="Bilişim Teknolojileri Meslek Yüksekokulu" /></label>
-          <label className="block text-[0.8125rem]"><span className="mb-1 block text-muted">Program / görev</span><input name="program" className="field-input" placeholder="Örn. Büyük Veri Analistliği" /></label>
+          <label className="block text-[0.8125rem]">
+            <span className="mb-1 block text-muted">Program / görev</span>
+            <input
+              name="program"
+              className="field-input"
+              value={programName}
+              onChange={(e) => setProgramName(e.target.value)}
+              placeholder="Bölüm kodu seçilince otomatik dolar"
+              readOnly={Boolean(selectedProgramCode)}
+            />
+          </label>
           <div className="sm:col-span-2 lg:col-span-3 flex items-end gap-3">
             <button className="btn-primary" type="submit" disabled={loading}>{loading ? 'Kaydediliyor…' : 'Kullanıcı oluştur'}</button>
             {msg.error && <span className="text-[0.875rem] text-crimson">{msg.error}</span>}
