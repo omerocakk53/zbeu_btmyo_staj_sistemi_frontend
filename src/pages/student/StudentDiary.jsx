@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getMyDiary, updateDiaryLog, submitDiary } from '../../services/diaries.service.js';
+import { getMyDiary, updateDiaryLog } from '../../services/diaries.service.js';
 
 export default function StudentDiary() {
   const [state, setState] = useState({ loading: true, application: null, logs: [], error: '', ok: '' });
@@ -22,29 +22,22 @@ export default function StudentDiary() {
     }
   }
 
-  async function submit() {
-    if (!state.application?._id) return;
-    try {
-      await submitDiary(state.application._id);
-      setState((s) => ({ ...s, ok: 'Defter teslim edildi.', error: '' }));
-      load();
-    } catch (err) {
-      setState((s) => ({ ...s, error: err.message }));
-    }
-  }
-
   if (state.loading) return <div className="text-muted">Yükleniyor…</div>;
   if (state.error && !state.application) return <div className="border border-crimson/30 bg-[#fff7f7] px-4 py-3 text-crimson">{state.error}</div>;
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="m-0 text-[1.125rem] font-semibold text-ink">Staj defteri</h2>
-          <p className="mt-1 mb-0 text-[0.8125rem] text-muted">30 iş günü kaydını doldurup teslim edin.</p>
+          <h2 className="m-0 text-[1.125rem] font-semibold text-ink">Staj defteri (dijital taslak)</h2>
+          <p className="mt-1 mb-0 text-[0.8125rem] text-muted">30 iş günü kaydını burada dijital olarak doldurun. Bu alan taslaktır; defter buradan teslim edilmez.</p>
         </div>
-        <button type="button" className="btn-primary" onClick={submit}>Defteri teslim et</button>
       </div>
+
+      <div className="border border-line bg-pinned px-4 py-3 text-[0.875rem] text-navy">
+        <span className="font-medium">Yeni akış:</span> Defteri doldurduktan sonra çıktısını alın, ıslak imzalatın, taranmış imzalı PDF’i ilgili belge adımından yükleyin. Danışman onayı imzalı PDF üzerinden yapılır.
+      </div>
+
       {state.error && <div className="border border-crimson/30 bg-[#fff7f7] px-3 py-2 text-[0.875rem] text-crimson">{state.error}</div>}
       {state.ok && <div className="border border-turquoise/40 bg-pinned px-3 py-2 text-[0.875rem] text-navy">{state.ok}</div>}
 
