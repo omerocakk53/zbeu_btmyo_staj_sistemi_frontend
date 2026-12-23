@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+/* Kurumsal token katmani: DESIGN.md ile birebir ayni degerler */
+@theme {
+  --color-ground: #f4f7f9;
+  --color-surface: #ffffff;
+  --color-ink: #002f4b;
+  --color-muted: #4a6c85;
+  --color-navy: #00426a;
+  --color-navy-deep: #002f4b;
+  --color-turquoise: #1eafc7;
+  --color-blue: #2d7dbd;
+  --color-crimson: #C41531;
+  --color-gold: #e0a526;
+  --color-line: #dce2e4;
+  --color-pinned: #e9f5f8;
+
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-turquoise);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--color-blue);
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--color-navy);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  ::selection {
+    background: var(--color-turquoise);
+    color: var(--color-navy-deep);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-navy);
+    color: var(--color-surface);
+    border: 1px solid var(--color-navy);
+    border-radius: var(--radius-sm);
+    padding: 0.6875rem 1.25rem;
+    font-weight: 500;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-navy-deep);
+    border-color: var(--color-navy-deep);
+  }
+
+  .btn-entry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-turquoise);
+    color: var(--color-navy-deep);
+    border: 1px solid var(--color-turquoise);
+    border-radius: var(--radius-sm);
+    padding: 0.8125rem 1.5rem;
+    font-weight: 600;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .btn-entry:hover:not(:disabled) {
+    background-color: #179aaF;
+    border-color: #179aaF;
+  }
+
+  .btn-primary:disabled,
+  .btn-entry:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .field-input {
+    width: 100%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    padding: 0.625rem 0.75rem;
+    color: var(--color-ink);
+    transition: border-color 140ms ease;
+  }
+  .field-input:hover {
+    border-color: var(--color-muted);
+  }
+  .field-input:focus-visible {
+    border-color: var(--color-navy);
+    outline: 2px solid var(--color-turquoise);
+    outline-offset: 1px;
+  }
+  .field-input[aria-invalid='true'] {
+    border-color: var(--color-crimson);
+  }
+
+  .mono-data {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
