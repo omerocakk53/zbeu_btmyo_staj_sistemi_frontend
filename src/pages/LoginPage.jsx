@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { login } from '../services/auth.service.js';
+import { useEffect, useState } from 'react';
+import { getLoginChallenge, login } from '../services/auth.service.js';
 
 const roleRoutes = {
   student: '/ogrenci',
@@ -16,17 +16,42 @@ const demoAccounts = [
 export default function LoginPage() {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
+  const [website, setWebsite] = useState(''); // honeypot (botlar doldurur, insanlar gormez)
+  const [challenge, setChallenge] = useState(null);
   const [status, setStatus] = useState({ loading: false, error: '', user: null });
+
+  async function loadChallenge() {
+    try {
+      const data = await getLoginChallenge();
+      // formStartedAt istemci tarafinda da tutulur (minimum doldurma suresi kontrolu)
+      setChallenge({ challengeToken: data.challengeToken, formStartedAt: Date.now() });
+    } catch {
+      setChallenge(null);
+    }
+  }
+
+  useEffect(() => {
+    loadChallenge();
+  }, []);
 
   async function quickLogin(account) {
     setIdentifier(account.identifier);
     setPassword(account.password);
     setStatus({ loading: true, error: '', user: null });
     try {
-      const result = await login(account.identifier, account.password);
+      const activeChallenge = challenge || (await getLoginChallenge());
+      const result = await login({
+        identifier: account.identifier,
+        password: account.password,
+        website,
+        challengeToken: activeChallenge.challengeToken,
+        // hizli tiklamada da makul bir sure gecsin
+        formStartedAt: Math.min(activeChallenge.formStartedAt || Date.now(), Date.now() - 1300),
+      });
       setStatus({ loading: false, error: '', user: result.user });
     } catch (err) {
       setStatus({ loading: false, error: err.message, user: null });
+      loadChallenge();
     }
   }
 
@@ -34,10 +59,18 @@ export default function LoginPage() {
     event.preventDefault();
     setStatus({ loading: true, error: '', user: null });
     try {
-      const result = await login(identifier.trim(), password);
+      const activeChallenge = challenge || (await getLoginChallenge());
+      const result = await login({
+        identifier: identifier.trim(),
+        password,
+        website,
+        challengeToken: activeChallenge.challengeToken,
+        formStartedAt: Math.min(activeChallenge.formStartedAt || Date.now(), Date.now() - 1300),
+      });
       setStatus({ loading: false, error: '', user: result.user });
     } catch (err) {
       setStatus({ loading: false, error: err.message, user: null });
+      loadChallenge();
     }
   }
 
@@ -69,7 +102,20 @@ export default function LoginPage() {
             <h2 className="m-0 text-[1.125rem] font-semibold text-ink">Sisteme giriş</h2>
           </div>
 
-          <form className="space-y-4 px-6 py-6" onSubmit={handleSubmit}>
+          <form className="relative space-y-4 px-6 py-6" onSubmit={handleSubmit}>
+            {/* Honeypot: botlar doldurabilir, gercek kullanici gormez */}
+            <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+              <label htmlFor="website">Web sitesi</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </div>
             <div>
               <label htmlFor="identifier" className="mb-1.5 block text-[0.875rem] font-medium text-ink">
                 E-posta veya öğrenci no
