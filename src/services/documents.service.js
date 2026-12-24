@@ -24,6 +24,12 @@ export const submitFinalDecision = (applicationId, decision, note = '') =>
   http.post(`/application-documents/${applicationId}/final-decision`, { decision, note });
 export const sendEmployerEvaluation = (applicationId) =>
   http.post(`/application-documents/${applicationId}/send-employer-evaluation`);
+export const getDocumentFillData = (applicationId, code) =>
+  http.get(`/application-documents/${applicationId}/${code}/fill-data`);
+export const saveDocumentFillData = (applicationId, code, payload) =>
+  http.put(`/application-documents/${applicationId}/${code}/fill-data`, payload);
+export const downloadFilledPdf = (applicationId, code) =>
+  http.get(`/application-documents/${applicationId}/${code}/filled-pdf`, { responseType: 'blob' });
 export const getSignedDocumentFile = (applicationId, code) =>
   http.get(`/application-documents/${applicationId}/${code}/file`, { responseType: 'blob' });
 export const listDocumentQueue = (params = {}) => http.get('/application-documents/queue', { params });
