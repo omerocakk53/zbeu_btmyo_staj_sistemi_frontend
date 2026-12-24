@@ -11,8 +11,7 @@ import AboutPage from './pages/AboutPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import StudentOverview from './pages/student/StudentOverview.jsx';
-import StudentApplication from './pages/student/StudentApplication.jsx';
-import StudentDiary from './pages/student/StudentDiary.jsx';
+import StudentFlow from './pages/student/StudentFlow.jsx';
 import StudentRequests from './pages/student/StudentRequests.jsx';
 import StudentNotifications from './pages/student/StudentNotifications.jsx';
 import AdvisorOverview from './pages/advisor/AdvisorOverview.jsx';
@@ -26,7 +25,6 @@ import AdminPeriods from './pages/admin/AdminPeriods.jsx';
 import AdminAnnouncements from './pages/admin/AdminAnnouncements.jsx';
 import AdminUsers from './pages/admin/AdminUsers.jsx';
 import SGKOverview from './pages/sgk/SGKOverview.jsx';
-import StudentDocuments from './pages/student/StudentDocuments.jsx';
 import AdvisorDocuments from './pages/advisor/AdvisorDocuments.jsx';
 import AdminTemplates from './pages/admin/AdminTemplates.jsx';
 import EmployerEvaluationPage from './pages/EmployerEvaluationPage.jsx';
@@ -55,9 +53,9 @@ export default function App() {
 
               <Route path="/ogrenci" element={<ProtectedRoute roles={['student']}><DashboardLayout /></ProtectedRoute>}>
                 <Route index element={<StudentOverview />} />
-                <Route path="basvuru" element={<StudentApplication />} />
-                <Route path="belgeler" element={<StudentDocuments />} />
-                <Route path="defter" element={<StudentDiary />} />
+                <Route path="basvuru" element={<StudentFlow />} />
+                <Route path="belgeler" element={<Navigate to="/ogrenci/basvuru" replace />} />
+                <Route path="defter" element={<Navigate to="/ogrenci/basvuru" replace />} />
                 <Route path="talepler" element={<StudentRequests />} />
                 <Route path="bildirimler" element={<StudentNotifications />} />
               </Route>

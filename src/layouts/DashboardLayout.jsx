@@ -4,9 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 const navByRole = {
   student: [
     { to: '/ogrenci', label: 'Genel Bakış', end: true },
-    { to: '/ogrenci/basvuru', label: 'Başvurum' },
-    { to: '/ogrenci/belgeler', label: 'Belgelerim' },
-    { to: '/ogrenci/defter', label: 'Staj Defteri' },
+    { to: '/ogrenci/basvuru', label: 'Başvuru ve Belgeler' },
     { to: '/ogrenci/talepler', label: 'Talepler' },
     { to: '/ogrenci/bildirimler', label: 'Bildirimler' },
   ],

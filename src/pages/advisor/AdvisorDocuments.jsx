@@ -235,7 +235,7 @@ export default function AdvisorDocuments() {
                     {step.signedOriginalName && (
                       <button type="button" className="text-blue underline-offset-4 hover:text-navy" onClick={() => onViewSigned(selectedApp, step.code, step.signedOriginalName)}>PDF görüntüle</button>
                     )}
-                    {step.status === 'signed_uploaded' && step.code !== 'final_decision' && (
+                    {step.status === 'signed_uploaded' && step.code !== 'final_decision' && step.approver === 'advisor' && (
                       <>
                         <button type="button" className="text-blue underline-offset-4 hover:text-navy" disabled={busy === step.code} onClick={() => onApprove(selectedApp, step.code)}>Onayla</button>
                         <button type="button" className="text-crimson underline-offset-4" disabled={busy === step.code} onClick={() => onRevision(selectedApp, step.code)}>Düzeltme iste</button>
@@ -248,11 +248,12 @@ export default function AdvisorDocuments() {
           </ol>
 
           <div className="border-t border-line px-5 py-4 space-y-3">
-            {flow.steps.find((s) => s.code === 'isyeri_degerlendirme_formu')?.status === 'approved' && (
-              <button type="button" className="btn-secondary" disabled={busy === 'send-employer'} onClick={() => onSendEmployer(selectedApp)}>
-                {busy === 'send-employer' ? 'Gönderiliyor…' : 'İş yeri değerlendirme formunu tekrar gönder'}
-              </button>
-            )}
+            {flow.steps.find((s) => s.code === 'staj_defteri')?.status === 'approved'
+              && flow.steps.find((s) => s.code === 'isyeri_degerlendirme_formu')?.status !== 'approved' && (
+                <button type="button" className="btn-secondary" disabled={busy === 'send-employer'} onClick={() => onSendEmployer(selectedApp)}>
+                  {busy === 'send-employer' ? 'Gönderiliyor…' : 'İş yeri değerlendirme formunu (tekrar) gönder'}
+                </button>
+              )}
             <label className="block text-[0.8125rem] max-w-xl">
               <span className="mb-1 block text-muted">Not (onay / nihai karar için, opsiyonel)</span>
               <input className="field-input" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Not yazabilirsiniz" />

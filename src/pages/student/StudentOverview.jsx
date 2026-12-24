@@ -49,7 +49,7 @@ export default function StudentOverview() {
         </div>
         <div className="px-5 py-5 text-[0.9375rem]">
           {!app ? (
-            <p className="m-0 text-muted">Henüz bir staj başvurunuz yok. “Başvurum” sayfasından başvurunuzu oluşturabilirsiniz.</p>
+            <p className="m-0 text-muted">Henüz bir staj başvurunuz yok. “Başvuru ve Belgeler” sayfasından başvurunuzu oluşturabilirsiniz.</p>
           ) : (
             <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2 m-0">
               {[
